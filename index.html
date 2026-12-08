@@ -3,15 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c12">
   <title>Khadma DZ – دليل الخدمات الجزائرية</title>
   <meta name="description" content="دليل الحرفيين ومقدمي الخدمات في الجزائر: كهربائي، ميكانيكي، مصمم، مصلح هواتف، توصيل وأكثر.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="hero">
     <div class="container">
-      <h1>Khadma <span>DZ</span></h1>
-      <p>دليل الخدمات الجزائرية: لقى الحرفي لي تحتاجو في ولايتك</p>
+      <span class="brand">🇩🇿 <b>Khadma DZ</b> · دليل الخدمات الجزائرية</span>
+      <h1>لقى <span class="grad">الحرفي المناسب</span><br>في ولايتك بنقرة وحدة</h1>
+      <p class="sub">كهربائي، ميكانيكي، مصمم، مصلح هواتف، توصيل وأكثر. قارن التقييمات وتواصل مباشرة عبر واتساب.</p>
 
       <form class="filters" id="filters" autocomplete="off">
         <input type="search" id="q" placeholder="🔎 ابحث بالاسم أو الخدمة...">
@@ -24,6 +29,12 @@
           <option value="name">الاسم</option>
         </select>
       </form>
+
+      <div class="stats">
+        <div><strong id="s-prov">0</strong><span>حرفي</span></div>
+        <div><strong id="s-cat">0</strong><span>نوع خدمة</span></div>
+        <div><strong>58</strong><span>ولاية</span></div>
+      </div>
     </div>
   </header>
 

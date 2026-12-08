@@ -6,6 +6,8 @@ const els = {
 };
 
 $("y").textContent = new Date().getFullYear();
+$("s-prov").textContent = PROVIDERS.length;
+$("s-cat").textContent = CATEGORIES.length;
 
 // تعبئة القوائم
 WILAYAS.forEach((w, i) => {
@@ -86,14 +88,19 @@ function cardHTML(p) {
   const n = allReviews(p).length;
   return `
   <article class="card">
-    <div class="avatar">${esc(p.name.trim().charAt(0))}</div>
-    <div class="card-body">
-      <h3>${esc(p.name)}</h3>
-      <span class="badge">${c.icon} ${esc(c.name)}</span>
-      <p class="loc">📍 ${esc(p.wilaya)} – ${esc(p.commune)}</p>
-      <p class="rate">${n ? `<span class="stars">${stars(avg)}</span> ${avg.toFixed(1)} (${n})` : "<span class='muted'>بدون تقييمات بعد</span>"}</p>
-      <p class="bio">${esc(p.bio)}</p>
+    <div class="card-top">
+      <div class="cat-icon">${c.icon}</div>
+      <div>
+        <h3>${esc(p.name)}</h3>
+        <span class="badge">${esc(c.name)}</span>
+      </div>
+      ${n ? `<span class="rating-pill">★ ${avg.toFixed(1)} (${n})</span>` : `<span class="rating-pill none">جديد</span>`}
     </div>
+    <div class="meta">
+      <span>📍 ${esc(p.wilaya)} – ${esc(p.commune)}</span>
+      <span>🧰 ${esc(p.experience)} سنوات خبرة</span>
+    </div>
+    <p class="bio">${esc(p.bio)}</p>
     <div class="card-actions">
       <a class="btn wa" href="${waLink(p)}" target="_blank" rel="noopener">واتساب</a>
       <a class="btn ghost" href="profile.html?id=${p.id}">الملف الشخصي</a>
