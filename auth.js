@@ -27,6 +27,8 @@ function setMode(nextMode) {
   extra.querySelectorAll("input, select").forEach((field) => {
     field.required = mode === "signup";
   });
+  document.getElementById("password").autocomplete =
+    mode === "signup" ? "new-password" : "current-password";
   heading.textContent = mode === "signup" ? "إنشاء حساب حرفي" : "تسجيل الدخول";
   submit.textContent = mode === "signup" ? "إنشاء الحساب" : "دخول";
   signupTab.classList.toggle("active", mode === "signup");
@@ -37,15 +39,17 @@ function setMode(nextMode) {
 signupTab.addEventListener("click", () => setMode("signup"));
 loginTab.addEventListener("click", () => setMode("login"));
 
-if (Array.isArray(window.WILAYAS)) {
-  const wilayaSelect = document.getElementById("wilaya");
-  window.WILAYAS.forEach((wilaya, index) => {
-    const option = document.createElement("option");
-    option.value = wilaya;
-    option.textContent = `${index + 1} - ${wilaya}`;
-    wilayaSelect.appendChild(option);
-  });
-}
+const wilayaSelect = document.getElementById("wilaya");
+const wilayas = (typeof WILAYAS !== "undefined" && Array.isArray(WILAYAS))
+  ? WILAYAS
+  : (Array.isArray(window.WILAYAS) ? window.WILAYAS : []);
+
+wilayas.forEach((wilaya, index) => {
+  const option = document.createElement("option");
+  option.value = wilaya;
+  option.textContent = `${index + 1} - ${wilaya}`;
+  wilayaSelect.appendChild(option);
+});
 
 if (!ready) {
   show("إعدادات Supabase غير مكتملة. تحقق من ملف supabase-config.js.", true);
@@ -81,7 +85,6 @@ form.addEventListener("submit", async (event) => {
         wilaya: String(values.get("wilaya") || ""),
         commune: String(values.get("commune") || "").trim()
       };
-
       const { data, error } = await db.auth.signUp({
         email,
         password,
@@ -90,9 +93,7 @@ form.addEventListener("submit", async (event) => {
           emailRedirectTo: `${window.location.origin}/dashboard.html`
         }
       });
-
       if (error) throw error;
-
       if (data.session) {
         window.location.replace("dashboard.html");
       } else {

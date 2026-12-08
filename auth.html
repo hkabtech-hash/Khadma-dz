@@ -1,3 +1,40 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090711"><title>حساب الحرفي - Khadma DZ"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><style>
-.auth{width:min(560px,92%);margin:35px auto}.box{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:22px}.box h1{margin:8px 0}.box p{color:var(--muted);margin-bottom:15px}.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{flex:1}.tabs .active{background:#7040c9;color:white}.form{display:grid;gap:10px}.form label{color:#d9c9ff;font-size:.9rem}.form input,.form select{width:100%;padding:12px;background:var(--panel2);border:1px solid var(--border);border-radius:12px;color:var(--text);font:inherit}.notice{display:none;margin-top:14px;padding:12px;background:#241d34;border-radius:12px}.notice.show{display:block}
-</style></head><body><header class="topbar"><div class="container"><a class="logo" href="index.html">Khadma <span>DZ</span></a><a href="index.html" class="back">الرئيسية</a></div></header><main class="auth"><section class="box"><span class="eyebrow">فضاء مقدمي الخدمات</span><h1 id="heading">إنشاء حساب حرفي</h1><p>سجّل باش تنشر خدماتك وتتابعها.</p><div class="tabs"><button id="signup-tab" class="btn btn-outline active" type="button">حساب جديد</button><button id="login-tab" class="btn btn-outline" type="button">دخول</button></div><form id="form" class="form"><div id="extra"><label>الاسم الكامل</label><input name="full_name" required maxlength="80"><label>رقم الهاتف</label><input name="phone" required inputmode="tel"><label>الولاية</label><select name="wilaya" id="wilaya" required><option value="">اختر الولاية</option></select><label>البلدية</label><input name="commune" required maxlength="80"></div><label>البريد الإلكتروني</label><input name="email" type="email" required autocomplete="email"><label>كلمة المرور (8 أحرف على الأقل)</label><input name="password" type="password" required minlength="8"><button id="submit" class="btn btn-primary" type="submit">إنشاء الحساب</button></form><div id="notice" class="notice" role="status"></div></section></main><script src="data.js"></script><script src="supabase-config.js"></script><script type="module" src="auth.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090711">
+<title>حساب الحرفي - Khadma DZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090711;--panel:#14111f;--panel2:#1c182a;--border:#342b49;--text:#f4f0ff;--muted:#b5acc7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}.topbar{padding:14px 0;background:#0e0b18;border-bottom:1px solid var(--border)}.container{width:min(1100px,92%);margin:auto;display:flex;justify-content:space-between;align-items:center}.logo{font-size:1.3rem;font-weight:900}.logo span{color:#b795ff}.back{color:var(--muted)}
+.auth{width:min(560px,92%);margin:35px auto}.box{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:0 18px 55px #0006}.eyebrow{color:#b795ff;font-size:.85rem;font-weight:800}.box h1{margin:8px 0;font-size:1.6rem}.box p{color:var(--muted);margin:0 0 16px}.tabs{display:flex;gap:8px;margin-bottom:16px}.btn{border:1px solid #44345f;border-radius:13px;padding:11px 15px;cursor:pointer;font:inherit;font-weight:800}.tabs button{flex:1;background:#211a30;color:#d8c8ff}.tabs .active{background:#7040c9;color:white}.form{display:grid;gap:10px}.form label{color:#d9c9ff;font-size:.9rem}.form input,.form select{width:100%;padding:12px;background:var(--panel2);border:1px solid var(--border);border-radius:12px;color:var(--text);font:inherit;min-height:48px}.primary{background:linear-gradient(135deg,#a77aff,#7440e4);color:white;border:0;margin-top:5px}.notice{display:none;margin-top:14px;padding:12px;background:#241d34;border-radius:12px;overflow-wrap:anywhere}.notice.show{display:block}.hint{font-size:.82rem;color:var(--muted);margin-top:12px}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="container"><a class="logo" href="index.html">Khadma <span>DZ</span></a><a href="index.html" class="back">الرئيسية</a></div></header>
+<main class="auth"><section class="box">
+<span class="eyebrow">فضاء مقدمي الخدمات</span>
+<h1 id="heading">إنشاء حساب حرفي</h1>
+<p>سجّل باش تنشر خدماتك وتتابعها.</p>
+<div class="tabs"><button id="signup-tab" class="btn active" type="button">حساب جديد</button><button id="login-tab" class="btn" type="button">دخول</button></div>
+<form id="form" class="form">
+<div id="extra">
+<label for="full_name">الاسم الكامل</label><input id="full_name" name="full_name" required maxlength="80">
+<label for="phone">رقم الهاتف</label><input id="phone" name="phone" required inputmode="tel">
+<label for="wilaya">الولاية</label><select name="wilaya" id="wilaya" required><option value="">اختر الولاية</option></select>
+<label for="commune">البلدية</label><input id="commune" name="commune" required maxlength="80">
+</div>
+<label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" required autocomplete="email">
+<label for="password">كلمة المرور (8 أحرف على الأقل)</label><input id="password" name="password" type="password" required minlength="8" autocomplete="new-password">
+<button id="submit" class="btn primary" type="submit">إنشاء الحساب</button>
+</form>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<p class="hint">إذا لم تظهر الولاية أو واجهت مشكلة، حدّث الصفحة بعد اكتمال النشر.</p>
+</section></main>
+<script src="data.js"></script>
+<script src="supabase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body></html>
