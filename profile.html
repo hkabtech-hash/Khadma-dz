@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090711">
+<title>الملف الشخصي للحرفي - Khadma DZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090711;
+  --panel:#15121f;
+  --panel2:#1c1729;
+  --purple:#8b5cf6;
+  --light:#b99aff;
+  --text:#f8f6ff;
+  --muted:#aaa2bb;
+  --border:#30283e;
+  --gold:#fbbf24;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Cairo',sans-serif;
+}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font-family:inherit}
+.container{width:min(900px,94%);margin:auto}
+header{
+  padding:17px 0;
+  border-bottom:1px solid var(--border);
+  background:#0e0b17;
+}
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.logo{font-size:23px;font-weight:900;color:var(--light)}
+.logo span{color:white}
+.back{
+  border:1px solid var(--border);
+  padding:8px 15px;
+  border-radius:12px;
+  color:#ddd4f5;
+  font-size:13px;
+}
+main{padding:25px 0 50px}
+.hero{
+  background:linear-gradient(135deg,#211638,#151020 65%);
+  border:1px solid #49336b;
+  border-radius:23px;
+  padding:25px;
+  display:flex;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  box-shadow:0 15px 45px #0005;
+}
+.avatar{
+  width:100px;height:100px;
+  border-radius:25px;
+  background:linear-gradient(135deg,#a78bfa,#6d28d9);
+  display:grid;
+  place-items:center;
+  font-size:42px;
+  font-weight:900;
+  color:white;
+  flex-shrink:0;
+}
+.hero-info{flex:1;min-width:180px}
+.hero h1{font-size:25px;margin:0 0 5px}
+.category{color:var(--light);font-size:14px}
+.location{color:var(--muted);font-size:13px;margin-top:7px}
+.verified{
+  display:inline-block;
+  background:#16452e;
+  color:#86efac;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:11px;
+  margin-top:10px;
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.btn{
+  border:0;border-radius:12px;
+  padding:11px 17px;
+  font-weight:800;
+  cursor:pointer;
+  font-size:13px;
+}
+.primary{background:var(--purple);color:white}
+.secondary{background:#292237;color:#e8ddff;border:1px solid #493b60}
+.section{
+  margin-top:19px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:21px;
+}
+.section h2{font-size:17px;margin:0 0 15px}
+.section p{color:#c9c1d8;line-height:2;font-size:14px;margin:0}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:18px;
+}
+.stat{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  text-align:center;
+  padding:14px 5px;
+}
+.stat strong{display:block;color:var(--light);font-size:21px}
+.stat small{color:var(--muted);font-size:11px}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:11px;
+}
+.info{
+  background:var(--panel2);
+  border-radius:13px;
+  padding:13px;
+}
+.info small{display:block;color:var(--muted);font-size:11px}
+.info strong{font-size:14px}
+.review{
+  border-bottom:1px solid var(--border);
+  padding:13px 0;
+}
+.review:last-child{border:0}
+.review strong{font-size:14px}
+.review p{margin-top:5px}
+.stars{color:var(--gold);letter-spacing:2px}
+.form-group{margin-top:13px}
+label{display:block;color:#d9d0e9;font-size:13px;margin-bottom:6px}
+input,textarea{
+  width:100%;
+  background:#0d0a15;
+  border:1px solid var(--border);
+  color:white;
+  border-radius:11px;
+  padding:12px;
+  outline:none;
+  font-size:14px;
+}
+textarea{resize:vertical;min-height:90px}
+input:focus,textarea:focus{border-color:var(--purple)}
+select{
+  width:100%;
+  padding:12px;
+  border-radius:11px;
+  background:#0d0a15;
+  color:white;
+  border:1px solid var(--border);
+}
+.empty{text-align:center;color:var(--muted);padding:15px}
+footer{text-align:center;color:#716981;font-size:12px;padding:20px}
+@media(max-width:550px){
+  .hero{padding:19px}
+  .avatar{width:78px;height:78px;font-size:33px}
+  .hero h1{font-size:21px}
+  .stats{gap:7px}
+  .stat{padding:11px 3px}
+  .section{padding:17px}
+  .info-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">خَدْمة <span>DZ</span></div>
+    <a class="back" href="index.html">← العودة للرئيسية</a>
+  </div>
+</header>
+
+<main class="container">
+  <div id="profile">
+    <div class="empty">جاري تحميل الملف الشخصي...</div>
+  </div>
+</main>
+
+<footer>© Khadma DZ - منصتك للخدمات والحرفيين في الجزائر</footer>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  const root=document.getElementById('profile');
+  const params=new URLSearchParams(location.search);
+  const id=params.get('id');
+
+  if(!id || !Array.isArray(window.PROVIDERS)){
+    root.innerHTML='<div class="section empty">تعذر العثور على الحرفي. ارجع إلى الصفحة الرئيسية.</div>';
+    return;
+  }
+
+  const p=PROVIDERS.find(x=>String(x.id)===String(id));
+
+  if(!p){
+    root.innerHTML='<div class="section empty">هذا الحرفي غير موجود.</div>';
+    return;
+  }
+
+  const safe=(v)=>typeof esc==='function'?esc(String(v??'')):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const name=safe(p.name||'حرفي');
+  const category=typeof catOf==='function'?catOf(p.category||p.cat):safe(p.category||p.cat||'خدمات');
+  const city=safe(p.city||p.municipality||p.commune||'غير محدد');
+  const wilaya=safe(p.wilaya||p.state||'غير محددة');
+  const description=safe(p.description||p.bio||p.about||'لم يضف الحرفي نبذة تعريفية بعد.');
+  const experience=safe(p.experience||p.years||'غير محددة');
+  const phone=p.phone||p.whatsapp||'';
+  const rating=typeof avgRating==='function'?avgRating(p.id):(p.rating||0);
+  const reviews=typeof allReviews==='function'?allReviews(p.id):[];
+  const reviewList=Array.isArray(reviews)?reviews:[];
+  const starsText=typeof stars==='function'?stars(rating):'★'.repeat(Math.round(Number(rating)||0));
+  const initial=(p.name||'ح').trim().charAt(0);
+  const whatsapp=typeof waLink==='function'&&phone?waLink(phone):'https://wa.me/'+String(phone).replace(/\D/g,'');
+
+  root.innerHTML=`
+    <section class="hero">
+      <div class="avatar">${safe(initial)}</div>
+      <div class="hero-info">
+        <h1>${name}</h1>
+        <div class="category">${category}</div>
+        <div class="location">📍 ${city} - ${wilaya}</div>
+        <span class="verified">✓ ملف حرفي على Khadma DZ</span>
+      </div>
+      <div style="width:100%">
+        <div class="actions">
+          ${phone?`<a class="btn primary" target="_blank" rel="noopener" href="${safe(whatsapp)}">تواصل عبر WhatsApp</a>`:''}
+          <a class="btn secondary" href="index.html">تصفح حرفيين آخرين</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>⭐ معلومات وتقييم الحرفي</h2>
+      <div class="stats">
+        <div class="stat"><strong>${Number(rating||0).toFixed(1)}</strong><small>التقييم</small></div>
+        <div class="stat"><strong>${reviewList.length}</strong><small>عدد الآراء</small></div>
+        <div class="stat"><strong>${experience}</strong><small>الخبرة</small></div>
+      </div>
+      <p style="margin-top:13px;text-align:center" class="stars">${starsText}</p>
+    </section>
+
+    <section class="section">
+      <h2>نبذة عن الحرفي</h2>
+      <p>${description}</p>
+    </section>
+
+    <section class="section">
+      <h2>معلومات الخدمة</h2>
+      <div class="info-grid">
+        <div class="info"><small>الاسم</small><strong>${name}</strong></div>
+        <div class="info"><small>التخصص</small><strong>${category}</strong></div>
+        <div class="info"><small>البلدية</small><strong>${city}</strong></div>
+        <div class="info"><small>الولاية</small><strong>${wilaya}</strong></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>💬 آراء الزبائن</h2>
+      <div id="reviews">
+        ${reviewList.length?reviewList.map(r=>`
+          <div class="review">
+            <strong>${safe(r.name||r.user||'زبون')}</strong>
+            <div class="stars">${'★'.repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}</div>
+            <p>${safe(r.comment||r.text||'')}</p>
+          </div>`).join(''):'<div class="empty">لا توجد تقييمات بعد. كن أول من يقيّم هذا الحرفي.</div>'}
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>أضف تقييمك</h2>
+      <form id="reviewForm">
+        <div class="form-group">
+          <label>اسمك</label>
+          <input id="reviewName" required maxlength="40" placeholder="اكتب اسمك">
+        </div>
+        <div class="form-group">
+          <label>التقييم</label>
+          <select id="reviewRating">
+            <option value="5">5 نجوم - ممتاز</option>
+            <option value="4">4 نجوم - جيد جدا</option>
+            <option value="3">3 نجوم - جيد</option>
+            <option value="2">نجمتان - متوسط</option>
+            <option value="1">نجمة واحدة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>رأيك في الخدمة</label>
+          <textarea id="reviewComment" required maxlength="500" placeholder="اكتب تجربتك مع الحرفي..."></textarea>
+        </div>
+        <button class="btn primary" type="submit">إرسال التقييم</button>
+        <p id="reviewMessage" style="margin-top:10px"></p>
+      </form>
+    </section>
+  `;
+
+  document.getElementById('reviewForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    const review={
+      name:document.getElementById('reviewName').value.trim(),
+      rating:Number(document.getElementById('reviewRating').value),
+      comment:document.getElementById('reviewComment').value.trim()
+    };
+    if(!review.name||!review.comment)return;
+
+    if(typeof addReview==='function'){
+      try{
+        addReview(p.id,review);
+        document.getElementById('reviewMessage').textContent='تم إرسال تقييمك بنجاح.';
+        document.getElementById('reviewForm').reset();
+        setTimeout(()=>location.reload(),700);
+      }catch(err){
+        document.getElementById('reviewMessage').textContent='تعذر حفظ التقييم. حاول مرة أخرى.';
+      }
+    }else{
+      document.getElementById('reviewMessage').textContent='خاصية التقييم غير متاحة حاليا.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
