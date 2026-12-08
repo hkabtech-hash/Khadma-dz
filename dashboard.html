@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090711">
+  <title>لوحة الحرفي - Khadma DZ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #090711;
+      color: #f4f0ff;
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.8;
+    }
+
+    header {
+      padding: 15px 5%;
+      background: #14111f;
+      border-bottom: 1px solid #35294b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    header span {
+      color: #a77aff;
+    }
+
+    main {
+      width: 92%;
+      max-width: 850px;
+      margin: 30px auto;
+    }
+
+    .panel {
+      background: #14111f;
+      border: 1px solid #35294b;
+      border-radius: 18px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 13px;
+      color: #d9c9ff;
+    }
+
+    input, select, textarea {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #403454;
+      background: #1c182a;
+      color: white;
+      font-size: 16px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 11px;
+      padding: 12px 20px;
+      background: #8b5cf6;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .5;
+    }
+
+    #notice {
+      display: none;
+      padding: 12px;
+      border-radius: 10px;
+      background: #241d34;
+      overflow-wrap: anywhere;
+    }
+
+    .rowx {
+      padding: 12px 0;
+      border-bottom: 1px solid #35294b;
+    }
+
+    .status {
+      color: #ffc96b;
+    }
+
+    .muted {
+      color: #a49ab8;
+    }
+
+    @media(max-width: 600px) {
+      main {
+        width: 94%;
+      }
+
+      .panel {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html">Khadma <span>DZ</span></a>
+    <button id="logout" type="button">خروج</button>
+  </header>
+
+  <main>
+    <h1 id="welcome">لوحة الحرفي</h1>
+    <p class="muted">أضف خدمتك وتابع حالة مراجعتها.</p>
+
+    <section class="panel">
+      <h2>إضافة خدمة جديدة</h2>
+
+      <form id="service-form">
+
+        <label>
+          عنوان الخدمة
+          <input name="title" required maxlength="100">
+        </label>
+
+        <label>
+          التخصص
+          <select name="category" id="category" required>
+            <option value="">اختر التخصص</option>
+          </select>
+        </label>
+
+        <label>
+          الولاية
+          <select name="wilaya" id="wilaya" required>
+            <option value="">اختر الولاية</option>
+          </select>
+        </label>
+
+        <label>
+          البلدية
+          <input name="commune" required>
+        </label>
+
+        <label>
+          رقم الهاتف
+          <input name="phone" required inputmode="tel">
+        </label>
+
+        <label>
+          سنوات الخبرة
+          <input name="experience" type="number"
+                 min="0" max="60" value="0" required>
+        </label>
+
+        <label>
+          وصف الخدمة
+          <textarea name="description"
+                    rows="4" required maxlength="1000"></textarea>
+        </label>
+
+        <label>
+          صورة الخدمة (اختياري)
+          <input name="photo" type="file"
+                 accept="image/jpeg,image/png,image/webp">
+        </label>
+
+        <button id="save" type="submit">
+          إرسال للمراجعة
+        </button>
+
+      </form>
+
+      <p id="notice" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>خدماتي</h2>
+      <div id="services" class="muted">
+        جاري تحميل خدماتك...
+      </div>
+    </section>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script src="supabase-config.js"></script>
+  <script type="module" src="dashboard.js"></script>
+
+</body>
+</html>
