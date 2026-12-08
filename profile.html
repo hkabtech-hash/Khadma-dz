@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090711">
+<title>متجر الحرفي - Khadma DZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#090711;
+  --panel:#15121f;
+  --panel2:#1c1729;
+  --purple:#8b5cf6;
+  --light:#b99aff;
+  --text:#f8f6ff;
+  --muted:#aaa2bb;
+  --border:#30283e;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Cairo',sans-serif;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1000px,94%);margin:auto}
+header{
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+  background:#0e0b17;
+}
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.logo{font-size:23px;font-weight:900;color:var(--light)}
+.logo span{color:white}
+.back{
+  border:1px solid var(--border);
+  padding:8px 15px;
+  border-radius:12px;
+  color:#ddd4f5;
+  font-size:13px;
+}
+main{padding:25px 0 50px}
+.hero{
+  background:linear-gradient(135deg,#211638,#151020 65%);
+  border:1px solid #49336b;
+  border-radius:23px;
+  padding:25px;
+  display:flex;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  box-shadow:0 15px 45px #0005;
+}
+.avatar{
+  width:95px;height:95px;
+  border-radius:25px;
+  background:linear-gradient(135deg,#a78bfa,#6d28d9);
+  display:grid;
+  place-items:center;
+  font-size:38px;
+  font-weight:900;
+  flex-shrink:0;
+}
+.hero-info{flex:1;min-width:180px}
+.hero h1{font-size:25px;margin:0 0 5px}
+.category{color:var(--light);font-size:14px}
+.location{color:var(--muted);font-size:13px;margin-top:7px}
+.verified{
+  display:inline-block;
+  background:#16452e;
+  color:#86efac;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:11px;
+  margin-top:10px;
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.btn{
+  display:inline-block;
+  border:0;border-radius:12px;
+  padding:10px 17px;
+  font-weight:800;
+  cursor:pointer;
+  font-size:13px;
+}
+.primary{background:var(--purple);color:white}
+.secondary{background:#292237;color:#e8ddff;border:1px solid #493b60}
+.section{
+  margin-top:22px;
+}
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+.section-heading h2{font-size:19px;margin:0}
+.section-heading p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.count{
+  background:#211832;
+  color:var(--light);
+  border:1px solid #49336b;
+  border-radius:20px;
+  padding:5px 12px;
+  font-size:12px;
+}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+.service-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+}
+.service-image{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
+  background:var(--panel2);
+}
+.no-image{
+  height:140px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#211638,#151020);
+  color:var(--light);
+  font-size:42px;
+}
+.service-content{padding:15px}
+.service-content h3{font-size:16px;margin:0 0 7px}
+.service-content p{
+  color:#c9c1d8;
+  font-size:13px;
+  line-height:1.9;
+  margin:0 0 12px;
+  white-space:pre-wrap;
+}
+.service-category{
+  display:inline-block;
+  background:#292237;
+  color:var(--light);
+  border-radius:20px;
+  padding:4px 10px;
+  font-size:11px;
+  margin-bottom:10px;
+}
+.service-contact{margin-top:12px}
+.whatsapp{
+  display:block;
+  text-align:center;
+  background:#166534;
+  color:white;
+  border-radius:10px;
+  padding:9px;
+  font-size:13px;
+  font-weight:800;
+}
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:30px 15px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  line-height:2;
+}
+footer{
+  text-align:center;
+  color:#716981;
+  font-size:12px;
+  padding:20px;
+}
+@media(max-width:600px){
+  .hero{padding:19px}
+  .avatar{width:75px;height:75px;font-size:30px}
+  .hero h1{font-size:21px}
+  .services-grid{grid-template-columns:1fr}
+  .service-image{height:210px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">خَدْمة <span>DZ</span></div>
+    <a class="back" href="index.html">← العودة للرئيسية</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <div id="profile">
+    <div class="empty">جاري تحميل متجر الحرفي...</div>
+  </div>
+
+  <section class="section" id="services-section" hidden>
+    <div class="section-heading">
+      <div>
+        <h2>🛍️ خدمات وأعمال الحرفي</h2>
+        <p>اكتشف الخدمات والأعمال التي يقدمها</p>
+      </div>
+      <span class="count" id="services-count">0 خدمة</span>
+    </div>
+
+    <div class="services-grid" id="services-grid"></div>
+  </section>
+
+</main>
+
+<footer>© Khadma DZ - منصتك للخدمات والحرفيين في الجزائر 🇩🇿</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+(function(){
+
+  const root = document.getElementById("profile");
+  const servicesSection = document.getElementById("services-section");
+  const servicesGrid = document.getElementById("services-grid");
+  const servicesCount = document.getElementById("services-count");
+
+  const params = new URLSearchParams(location.search);
+  const id = params.get("id");
+
+  function safe(value){
+    const div = document.createElement("div");
+    div.textContent = String(value ?? "");
+    return div.innerHTML;
+  }
+
+  function categoryName(value){
+    const categories = {
+      electrician:"كهربائي",
+      mechanic:"ميكانيكي",
+      designer:"مصمم",
+      phone:"مصلح هواتف",
+      delivery:"توصيل",
+      plumber:"سباك",
+      painter:"دهّان",
+      carpenter:"نجار"
+    };
+    return categories[value] || value || "خدمات متنوعة";
+  }
+
+  function whatsappLink(phone){
+    const number = String(phone || "").replace(/\D/g,"");
+    if(!number) return "";
+    return "https://wa.me/" + number +
+      "?text=" + encodeURIComponent("السلام عليكم، شفت خدمتك في Khadma DZ وحبيت نستفسر.");
+  }
+
+  function renderProfile(profile, services){
+
+    const name = profile.full_name || "حرفي في Khadma DZ";
+    const first = services[0] || {};
+
+    const categories = [...new Set(
+      services.map(s => categoryName(s.category))
+    )];
+
+    const wilaya = first.wilaya || profile.wilaya || "غير محددة";
+    const commune = first.commune || profile.commune || "غير محددة";
+
+    const experience = Math.max(
+      0,
+      ...services.map(s => Number(s.experience) || 0)
+    );
+
+    root.innerHTML = `
+      <section class="hero">
+        <div class="avatar">${safe(name.trim().charAt(0) || "ح")}</div>
+
+        <div class="hero-info">
+          <h1>${safe(name)}</h1>
+          <div class="category">${safe(categories.join(" • ") || "مقدم خدمات")}</div>
+          <div class="location">📍 ${safe(commune)} - ${safe(wilaya)}</div>
+          <span class="verified">✓ حساب على Khadma DZ</span>
+        </div>
+
+        <div style="width:100%">
+          <div class="actions">
+            <a class="btn primary" href="#services-section">اكتشف أعمالي ↓</a>
+            <a class="btn secondary" href="index.html">حرفيون آخرون</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <h2>معلومات الحرفي</h2>
+            <p>معلومات الحساب والخدمات</p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-content">
+              <span class="service-category">📍 الموقع</span>
+              <h3>${safe(wilaya)} - ${safe(commune)}</h3>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-content">
+              <span class="service-category">🧰 الخبرة</span>
+              <h3>${experience ? experience + " سنوات" : "غير محددة"}</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderServices(services){
+
+    servicesCount.textContent = services.length + " خدمة";
+
+    if(!services.length){
+      servicesGrid.innerHTML = `
+        <div class="empty" style="grid-column:1/-1">
+          هذا الحرفي لم يضف خدمات مقبولة بعد.
+        </div>
+      `;
+      servicesSection.hidden = false;
+      return;
+    }
+
+    servicesGrid.innerHTML = services.map(service => {
+
+      const phone = service.phone || "";
+      const whatsapp = whatsappLink(phone);
+
+      const image = service.image_url
+        ? `<img class="service-image" src="${safe(service.image_url)}" alt="${safe(service.title)}" loading="lazy" onerror="this.style.display='none'">`
+        : `<div class="no-image">🛠️</div>`;
+
+      return `
+        <article class="service-card">
+          ${image}
+          <div class="service-content">
+            <span class="service-category">${safe(categoryName(service.category))}</span>
+            <h3>${safe(service.title || "خدمة")}</h3>
+            <p>${safe(service.description || "لا يوجد وصف لهذه الخدمة حاليا.")}</p>
+            ${service.experience ? `<span class="service-category">خبرة ${Number(service.experience)} سنوات</span>` : ""}
+            ${whatsapp ? `
+              <div class="service-contact">
+                <a class="whatsapp" href="${safe(whatsapp)}" target="_blank" rel="noopener">
+                  تواصل عبر WhatsApp ↗
+                </a>
+              </div>
+            ` : ""}
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    servicesSection.hidden = false;
+  }
+
+  async function start(){
+
+    if(!id){
+      root.innerHTML = '<div class="empty">رابط متجر الحرفي غير صحيح.</div>';
+      return;
+    }
+
+    if(!window.supabase || !window.KHADMA_SUPABASE_URL || !window.KHADMA_SUPABASE_ANON_KEY){
+      root.innerHTML = '<div class="empty">تعذر الاتصال بقاعدة البيانات. تحقق من إعدادات Supabase.</div>';
+      return;
+    }
+
+    try{
+
+      const client = window.supabase.createClient(
+        window.KHADMA_SUPABASE_URL,
+        window.KHADMA_SUPABASE_ANON_KEY
+      );
+
+      const [profileResult, servicesResult] = await Promise.all([
+
+        client.from("public_profiles")
+          .select("id,full_name,wilaya,commune")
+          .eq("id", id)
+          .maybeSingle(),
+
+        client.from("services")
+          .select("id,user_id,title,category,wilaya,commune,phone,experience,description,image_url,status,created_at")
+          .eq("user_id", id)
+          .eq("status", "approved")
+          .order("created_at", {ascending:false})
+
+      ]);
+
+      if(profileResult.error) throw profileResult.error;
+      if(servicesResult.error) throw servicesResult.error;
+
+      if(!profileResult.data){
+        root.innerHTML = '<div class="empty">لم نعثر على هذا الحرفي.</div>';
+        return;
+      }
+
+      const profile = profileResult.data;
+      const services = servicesResult.data || [];
+
+      renderProfile(profile, services);
+      renderServices(services);
+
+    }catch(error){
+
+      console.error("Profile loading error:", error);
+
+      root.innerHTML = `
+        <div class="empty">
+          تعذر تحميل متجر الحرفي حاليا.<br>
+          تأكد من الاتصال بالإنترنت وصلاحيات قاعدة البيانات، ثم حاول مجددا.
+        </div>
+      `;
+    }
+  }
+
+  start();
+
+})();
+</script>
+
+</body>
+</html>
